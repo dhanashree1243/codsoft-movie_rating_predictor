@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Rating Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Predict IMDb Movie Rating</h1>
+        <form method="POST" action="/predict">
+            <label>Genre:</label>
+            <select name="genre">
+                {% for label, value in mappings['genre'].items() %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select><br>
+
+            <label>Director:</label>
+            <select name="director">
+                {% for label, value in mappings['director'].items() %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select><br>
+
+            <label>Star Cast:</label>
+            <select name="actors">
+                {% for label, value in mappings['actors'].items() %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select><br>
+
+            <button type="submit">Predict</button>
+        </form>
+        {% if prediction %}
+        <h2>⭐ Predicted IMDb Rating: {{ prediction }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
